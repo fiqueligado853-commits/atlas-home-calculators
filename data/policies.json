@@ -1,0 +1,30 @@
+{
+  "about": [
+    "About Atlas",
+    "Atlas Home Calculators helps homeowners sketch layouts and estimate materials in US customary units. Each tool includes a worked example you can check by hand."
+  ],
+  "contact": [
+    "Contact",
+    "Report a calculation issue through the project’s public GitHub issue tracker. Include the tool name, sample measurements and expected result. Omit personal information."
+  ],
+  "privacy-policy": [
+    "Privacy Policy",
+    "The calculators process measurements in your browser. This prototype has no accounts, advertising scripts, analytics or submission forms. Following an external link takes you to a service with its own privacy practices."
+  ],
+  "terms-of-use": [
+    "Terms of Use",
+    "Use these estimates for preliminary planning. Verify measurements and product specifications before purchasing materials or beginning work."
+  ],
+  "disclaimer": [
+    "Disclaimer",
+    "Decorative dimensions are planning estimates. These tools do not assess structural capacity, electrical requirements, plumbing, accessibility or code compliance."
+  ],
+  "affiliate-disclosure": [
+    "Affiliate Disclosure",
+    "Commercial links are currently disabled. If qualifying Amazon links are enabled, the following disclosure applies. As an Amazon Associate I earn from qualifying purchases."
+  ],
+  "editorial-policy": [
+    "Editorial Policy",
+    "Each active tool has defined units, a worked example, input limits and a reproducible calculation. We hold candidate tools until they serve a distinct planning need and pass validation."
+  ]
+}
