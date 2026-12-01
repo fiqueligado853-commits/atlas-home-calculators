@@ -1,0 +1,7 @@
+import {calculate} from '../lib/formulas.mjs';
+export function validate(inventory,tools){
+ const errors=[];const slugs=Object.values(inventory).flat();const seen=new Set();const words=[];const required=['slug','name','description','example','limit','question','answer','unit','rule'];
+ for(const slug of slugs){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||seen.has(slug)||['about','contact','privacy-policy','terms-of-use','disclaimer','affiliate-disclosure','editorial-policy','category'].includes(slug))errors.push('Invalid or duplicate candidate: '+slug);seen.add(slug)}
+ const active=new Set();for(const tool of tools){if(!tool||required.some(k=>typeof tool[k]!=='string'||!tool[k].trim())||!Array.isArray(tool.fields)||!tool.fields.length){errors.push('Incomplete tool '+tool?.slug);continue}if(active.has(tool.slug)||!seen.has(tool.slug))errors.push('Duplicate or unreserved: '+tool.slug);active.add(tool.slug);if(tool.fields.some(f=>!f||!f.label?.trim()||!Number.isFinite(f.value)||!Number.isFinite(f.max)||typeof f.whole!=='boolean')||!Number.isFinite(tool.expected)||calculate(tool,tool.fields.map(f=>f.value))!==tool.expected)errors.push('Invalid fields or example: '+tool.slug);
+ const tokens=new Set((tool.description+' '+tool.example+' '+tool.answer).toLowerCase().match(/[a-z]+/g));for(const prior of words){const shared=[...tokens].filter(x=>prior.tokens.has(x)).length;if(shared/new Set([...tokens,...prior.tokens]).size>=0.75)errors.push('Similar tools: '+tool.slug+' and '+prior.slug)}words.push({slug:tool.slug,tokens});}return errors;
+}
