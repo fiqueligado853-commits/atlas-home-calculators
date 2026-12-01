@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "hallway-runner-rug-size-calculator",
+    "name": "Hallway runner width",
+    "description": "See how much runner width fits between two equal strips of exposed floor.",
+    "fields": [
+      {
+        "label": "Narrowest hallway width (in)",
+        "value": 42,
+        "max": 300,
+        "whole": false
+      },
+      {
+        "label": "Exposed floor on each side (in)",
+        "value": 4,
+        "max": 100,
+        "whole": false
+      }
+    ],
+    "unit": "in wide",
+    "example": "A 42-inch hall with 4 inches of floor on either side leaves 34 inches for a runner.",
+    "limit": "Check door swing and rug thickness separately.",
+    "question": "Where should I measure?",
+    "answer": "Measure at several points between baseboards and use the smallest clear width."
+  },
+  {
+    "slug": "curtain-panel-calculator",
+    "name": "Curtain panel count",
+    "description": "Estimate how many ready-made panels will cover your rod at your chosen fullness.",
+    "fields": [
+      {
+        "label": "Usable rod width (in)",
+        "value": 80,
+        "max": 600,
+        "whole": false
+      },
+      {
+        "label": "Fullness multiplier",
+        "value": 2,
+        "max": 5,
+        "whole": false
+      },
+      {
+        "label": "Flat width of one panel (in)",
+        "value": 50,
+        "max": 200,
+        "whole": false
+      }
+    ],
+    "unit": "panels",
+    "example": "An 80-inch rod at double fullness needs 160 inches of flat fabric. Four 50-inch panels cover it.",
+    "limit": "Packaging may list the combined width of a pair. Enter the width of one panel.",
+    "question": "What if I want a symmetric pair?",
+    "answer": "If the count is odd, round up to the next even count to split the panels evenly."
+  },
+  {
+    "slug": "picture-spacing-calculator",
+    "name": "Picture spacing across a wall",
+    "description": "Lay out matching frames with equal clear space between frames and at both ends.",
+    "fields": [
+      {
+        "label": "Wall span (in)",
+        "value": 100,
+        "max": 1200,
+        "whole": false
+      },
+      {
+        "label": "Frame outside width (in)",
+        "value": 18,
+        "max": 200,
+        "whole": false
+      },
+      {
+        "label": "Number of frames",
+        "value": 4,
+        "max": 50,
+        "whole": true
+      }
+    ],
+    "unit": "in per gap",
+    "example": "Four 18-inch frames on a 100-inch wall leave 28 inches across five gaps, or 5.6 inches each.",
+    "limit": "For frames of different widths, measure each frame and lay out the row on the floor first.",
+    "question": "Does this locate the nail?",
+    "answer": "It locates frame edges. Measure each hanger offset on the back of its frame."
+  },
+  {
+    "slug": "bar-stool-spacing-calculator",
+    "name": "Bar stool spacing",
+    "description": "Compare stool widths and seat counts along a straight section of counter.",
+    "fields": [
+      {
+        "label": "Clear counter run (in)",
+        "value": 96,
+        "max": 600,
+        "whole": false
+      },
+      {
+        "label": "Widest stool dimension (in)",
+        "value": 18,
+        "max": 80,
+        "whole": false
+      },
+      {
+        "label": "Stool count",
+        "value": 4,
+        "max": 40,
+        "whole": true
+      }
+    ],
+    "unit": "in between stools",
+    "example": "Four 18-inch stools on a 96-inch run leave 6 inches between stools when the end gaps are half as wide.",
+    "limit": "Legs, braces and swivel travel can reduce usable seating space.",
+    "question": "Why are the end gaps smaller?",
+    "answer": "Each stool sits in the middle of its own equal-width seating bay."
+  },
+  {
+    "slug": "pendant-light-spacing-over-kitchen-island",
+    "name": "Pendant spacing over an island",
+    "description": "Mark decorative centerlines for an evenly spaced row on an island.",
+    "fields": [
+      {
+        "label": "Island length (in)",
+        "value": 84,
+        "max": 400,
+        "whole": false
+      },
+      {
+        "label": "Inset to each outer center (in)",
+        "value": 18,
+        "max": 180,
+        "whole": false
+      },
+      {
+        "label": "Pendant count",
+        "value": 3,
+        "max": 20,
+        "whole": true
+      }
+    ],
+    "unit": "in center to center",
+    "example": "On an 84-inch island, two 18-inch insets leave 48 inches between the outer centers. Three pendants create two 24-inch intervals.",
+    "limit": "This is a visual layout. Shade diameter and installation requirements need separate checks.",
+    "question": "Is the inset measured to the shade edge?",
+    "answer": "Measure to the center of the outer pendant. Half the shade width extends past that point."
+  },
+  {
+    "slug": "countertop-square-footage-calculator",
+    "name": "Countertop rectangle area",
+    "description": "Convert one rectangular counter section measured in inches to square feet.",
+    "fields": [
+      {
+        "label": "Finished length (in)",
+        "value": 96,
+        "max": 1200,
+        "whole": false
+      },
+      {
+        "label": "Finished depth (in)",
+        "value": 25.5,
+        "max": 300,
+        "whole": false
+      }
+    ],
+    "unit": "sq ft",
+    "example": "A 96 by 25.5 inch section covers 2,448 square inches, or 17 square feet.",
+    "limit": "Slab yield, seams, cutouts and fabrication waste are outside this measurement.",
+    "question": "How should I measure an L shape?",
+    "answer": "Split it into two nonoverlapping rectangles, calculate each area and add the results."
+  },
+  {
+    "slug": "ceiling-paint-calculator",
+    "name": "Ceiling paint quantity",
+    "description": "Estimate whole US gallons for a flat ceiling using the coverage printed on your paint can.",
+    "fields": [
+      {
+        "label": "Ceiling length (ft)",
+        "value": 20,
+        "max": 300,
+        "whole": false
+      },
+      {
+        "label": "Ceiling width (ft)",
+        "value": 12,
+        "max": 300,
+        "whole": false
+      },
+      {
+        "label": "Coats",
+        "value": 2,
+        "max": 10,
+        "whole": true
+      },
+      {
+        "label": "Coverage (sq ft per US gal)",
+        "value": 350,
+        "max": 1000,
+        "whole": false
+      }
+    ],
+    "unit": "US gal to buy",
+    "example": "A 20 by 12 foot ceiling with two coats requires 480 square feet of coverage. At 350 square feet per gallon, buy two whole gallons.",
+    "limit": "Texture and porous surfaces can increase consumption. Enter the coverage for your exact coating.",
+    "question": "How do I handle a vaulted ceiling?",
+    "answer": "Use actual sloped surface dimensions. Calculate separate planes individually before rounding the combined paint quantity."
+  }
+]
