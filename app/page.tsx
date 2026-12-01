@@ -1,0 +1,3 @@
+import {categories,metadata as meta} from '../lib/site';
+export const metadata=meta('Atlas Home Calculators','Use interactive room, decor and material calculators with US measurements and worked examples.','/');
+export default function Home(){return <><h1>Home calculators & visual planners</h1><p>Measure a space, compare a layout, or estimate materials before you shop.</p><div className="gridtools">{categories.map(c=><section key={c.slug}><h2><a href={'/category/'+c.slug+'/'}>{c.name}</a></h2>{c.tools.map(t=><a className="card" href={'/'+t.slug+'/'} key={t.slug}>{t.name}</a>)}</section>)}</div></>}
