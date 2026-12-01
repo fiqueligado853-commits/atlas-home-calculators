@@ -21,7 +21,9 @@
     "example": "A 42-inch hall with 4 inches of floor on either side leaves 34 inches for a runner.",
     "limit": "Check door swing and rug thickness separately.",
     "question": "Where should I measure?",
-    "answer": "Measure at several points between baseboards and use the smallest clear width."
+    "answer": "Measure at several points between baseboards and use the smallest clear width.",
+    "expected": 34,
+    "rule": "hallway-runner-rug-size-calculator"
   },
   {
     "slug": "curtain-panel-calculator",
@@ -51,7 +53,9 @@
     "example": "An 80-inch rod at double fullness needs 160 inches of flat fabric. Four 50-inch panels cover it.",
     "limit": "Packaging may list the combined width of a pair. Enter the width of one panel.",
     "question": "What if I want a symmetric pair?",
-    "answer": "If the count is odd, round up to the next even count to split the panels evenly."
+    "answer": "If the count is odd, round up to the next even count to split the panels evenly.",
+    "expected": 4,
+    "rule": "curtain-panel-calculator"
   },
   {
     "slug": "picture-spacing-calculator",
@@ -81,7 +85,9 @@
     "example": "Four 18-inch frames on a 100-inch wall leave 28 inches across five gaps, or 5.6 inches each.",
     "limit": "For frames of different widths, measure each frame and lay out the row on the floor first.",
     "question": "Does this locate the nail?",
-    "answer": "It locates frame edges. Measure each hanger offset on the back of its frame."
+    "answer": "It locates frame edges. Measure each hanger offset on the back of its frame.",
+    "expected": 5.6,
+    "rule": "picture-spacing-calculator"
   },
   {
     "slug": "bar-stool-spacing-calculator",
@@ -111,7 +117,9 @@
     "example": "Four 18-inch stools on a 96-inch run leave 6 inches between stools when the end gaps are half as wide.",
     "limit": "Legs, braces and swivel travel can reduce usable seating space.",
     "question": "Why are the end gaps smaller?",
-    "answer": "Each stool sits in the middle of its own equal-width seating bay."
+    "answer": "Each stool sits in the middle of its own equal-width seating bay.",
+    "expected": 6,
+    "rule": "bar-stool-spacing-calculator"
   },
   {
     "slug": "pendant-light-spacing-over-kitchen-island",
@@ -141,7 +149,9 @@
     "example": "On an 84-inch island, two 18-inch insets leave 48 inches between the outer centers. Three pendants create two 24-inch intervals.",
     "limit": "This is a visual layout. Shade diameter and installation requirements need separate checks.",
     "question": "Is the inset measured to the shade edge?",
-    "answer": "Measure to the center of the outer pendant. Half the shade width extends past that point."
+    "answer": "Measure to the center of the outer pendant. Half the shade width extends past that point.",
+    "expected": 24,
+    "rule": "pendant-light-spacing-over-kitchen-island"
   },
   {
     "slug": "countertop-square-footage-calculator",
@@ -165,7 +175,9 @@
     "example": "A 96 by 25.5 inch section covers 2,448 square inches, or 17 square feet.",
     "limit": "Slab yield, seams, cutouts and fabrication waste are outside this measurement.",
     "question": "How should I measure an L shape?",
-    "answer": "Split it into two nonoverlapping rectangles, calculate each area and add the results."
+    "answer": "Split it into two nonoverlapping rectangles, calculate each area and add the results.",
+    "expected": 17,
+    "rule": "countertop-square-footage-calculator"
   },
   {
     "slug": "ceiling-paint-calculator",
@@ -201,6 +213,116 @@
     "example": "A 20 by 12 foot ceiling with two coats requires 480 square feet of coverage. At 350 square feet per gallon, buy two whole gallons.",
     "limit": "Texture and porous surfaces can increase consumption. Enter the coverage for your exact coating.",
     "question": "How do I handle a vaulted ceiling?",
-    "answer": "Use actual sloped surface dimensions. Calculate separate planes individually before rounding the combined paint quantity."
+    "answer": "Use actual sloped surface dimensions. Calculate separate planes individually before rounding the combined paint quantity.",
+    "expected": 2,
+    "rule": "ceiling-paint-calculator"
+  },
+  {
+    "slug": "wallpaper-calculator",
+    "name": "Wallpaper roll count",
+    "description": "Estimate rolls by counting full-height strips for a straight, repeat-free pattern.",
+    "fields": [
+      {
+        "label": "Wall width (in)",
+        "value": 144,
+        "max": 1200,
+        "whole": false
+      },
+      {
+        "label": "Cut height with trim allowance (in)",
+        "value": 100,
+        "max": 400,
+        "whole": false
+      },
+      {
+        "label": "Actual roll width (in)",
+        "value": 20.5,
+        "max": 100,
+        "whole": false
+      },
+      {
+        "label": "Actual roll length (ft)",
+        "value": 33,
+        "max": 500,
+        "whole": false
+      }
+    ],
+    "unit": "rolls",
+    "example": "A 144-inch wall needs eight strips from 20.5-inch stock. A 33-foot roll yields three 100-inch cuts, so buy three rolls.",
+    "limit": "Use the actual packaged length. Pattern repeats and offset matching require a separate cut plan.",
+    "question": "Why can area alone underestimate rolls?",
+    "answer": "Short remnants may cover enough total area yet be too short for the next full-height drop.",
+    "expected": 3,
+    "rule": "wallpaper-calculator"
+  },
+  {
+    "slug": "tile-layout-and-waste-calculator",
+    "name": "Tile boxes with waste allowance",
+    "description": "Estimate whole boxes for a rectangular floor using the coverage printed on the carton.",
+    "fields": [
+      {
+        "label": "Floor length (ft)",
+        "value": 12,
+        "max": 300,
+        "whole": false
+      },
+      {
+        "label": "Floor width (ft)",
+        "value": 10,
+        "max": 300,
+        "whole": false
+      },
+      {
+        "label": "Added waste (%)",
+        "value": 10,
+        "max": 100,
+        "whole": false
+      },
+      {
+        "label": "Coverage per box (sq ft)",
+        "value": 14,
+        "max": 200,
+        "whole": false
+      }
+    ],
+    "unit": "boxes",
+    "example": "A 120-square-foot floor with 10% extra requires 132 square feet. At 14 square feet per box, buy ten boxes.",
+    "limit": "Choose waste for your own cuts and layout. Box coverage varies by product.",
+    "question": "Should I round each row to a box?",
+    "answer": "Round once after totaling the required area so usable tiles can carry over between rows.",
+    "expected": 10,
+    "rule": "tile-layout-and-waste-calculator"
+  },
+  {
+    "slug": "vinyl-plank-flooring-calculator",
+    "name": "Balanced vinyl plank edge rows",
+    "description": "Compare equal-width first and last rows across a rectangular room.",
+    "fields": [
+      {
+        "label": "Room span across rows (in)",
+        "value": 122,
+        "max": 2000,
+        "whole": false
+      },
+      {
+        "label": "Installed plank face width (in)",
+        "value": 7,
+        "max": 40,
+        "whole": false
+      },
+      {
+        "label": "Minimum allowed edge width (in)",
+        "value": 2,
+        "max": 40,
+        "whole": false
+      }
+    ],
+    "unit": "in per edge row",
+    "example": "A 122-inch span with 7-inch planks leaves 3 inches after full rows. Splitting one full width plus the remainder gives two 5-inch edge rows.",
+    "limit": "Enter the net span after the manufacturer’s expansion gaps. Verify edge-width limits for your product.",
+    "question": "Which direction should I measure?",
+    "answer": "Measure across the plank courses, perpendicular to the long edges. This calculation concerns row width, not end-joint staggering.",
+    "expected": 5,
+    "rule": "vinyl-plank-flooring-calculator"
   }
 ]
