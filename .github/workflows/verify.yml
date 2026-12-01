@@ -1,0 +1,55 @@
+name: Verify static prototype
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: if test -f package-lock.json; then npm ci; else npm install; fi
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+      - run: npx --no-install tsc --noEmit
+      - run: node scripts/check-export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-static-preview
+          path: out
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-lock
+          path: package-lock.json
+          retention-days: 1
+  lock:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-lock
+          path: /tmp/atlas-lock
+      - name: Persist first verified dependency resolution
+        run: |
+          if test ! -f package-lock.json; then
+            cp /tmp/atlas-lock/package-lock.json .
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add package-lock.json
+            git commit -m 'Lock build-verified dependencies'
+            git push origin HEAD:main
+          fi
