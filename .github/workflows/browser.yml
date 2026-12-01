@@ -1,0 +1,26 @@
+name: Browser and production-origin QA
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'README.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build && node scripts/check-export.mjs
+        env:
+          SITE_URL: https://atlas-test.invalid
+      - name: Verify controls at mobile and desktop widths
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" playwright-core@1 --no-audit --no-fund
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory out > "$RUNNER_TEMP/atlas-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/atlas-browser/node_modules" node scripts/browser-qa.cjs
