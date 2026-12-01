@@ -324,5 +324,75 @@
     "answer": "Measure across the plank courses, perpendicular to the long edges. This calculation concerns row width, not end-joint staggering.",
     "expected": 5,
     "rule": "vinyl-plank-flooring-calculator"
+  },
+  {
+    "slug": "will-a-queen-bed-fit-calculator",
+    "name": "Queen bed side clearance",
+    "description": "Check a centered bed frame against the room’s width and length before moving furniture.",
+    "fields": [
+      {
+        "label": "Room width (in)",
+        "value": 120,
+        "max": 700,
+        "whole": false
+      },
+      {
+        "label": "Room length (in)",
+        "value": 132,
+        "max": 700,
+        "whole": false
+      },
+      {
+        "label": "Actual frame width (in)",
+        "value": 64,
+        "max": 180,
+        "whole": false
+      },
+      {
+        "label": "Actual frame length (in)",
+        "value": 86,
+        "max": 180,
+        "whole": false
+      }
+    ],
+    "unit": "in on each side",
+    "example": "A 64 by 86 inch frame centered across a 120 by 132 inch room leaves 28 inches on each side and 46 inches at the foot when the head is against the wall.",
+    "limit": "Measure the frame, including rails and headboard. Doors, closets, other furniture and passage requirements are separate checks.",
+    "question": "Will rotating the bed help?",
+    "answer": "Switch the two room dimensions to check the alternate orientation against the same frame.",
+    "rule": "will-a-queen-bed-fit-calculator",
+    "expected": 28
+  },
+  {
+    "slug": "bookshelf-spacing-calculator",
+    "name": "Clear spacing between shelves",
+    "description": "Divide an existing bookcase opening into equal compartments while accounting for shelf thickness.",
+    "fields": [
+      {
+        "label": "Clear inside height (in)",
+        "value": 60,
+        "max": 200,
+        "whole": false
+      },
+      {
+        "label": "Shelf thickness (in)",
+        "value": 0.75,
+        "max": 4,
+        "whole": false
+      },
+      {
+        "label": "Adjustable shelves",
+        "value": 3,
+        "max": 30,
+        "whole": true
+      }
+    ],
+    "unit": "in clear height",
+    "example": "Three 0.75-inch shelves take up 2.25 inches of a 60-inch interior. Four equal compartments each have about 14.44 inches of clear height.",
+    "limit": "Existing pin holes can constrain shelf positions. This layout does not estimate load capacity.",
+    "question": "Do the top and bottom count as shelves?",
+    "answer": "Measure the clear opening between them. Count only the shelves you will place inside that opening.",
+    "rule": "bookshelf-spacing-calculator",
+    "expected": 14.4375
   }
 ]
