@@ -1,0 +1,50 @@
+{
+  "hallway-runner-rug-size-calculator": [
+    "will-a-queen-bed-fit-calculator",
+    "picture-spacing-calculator"
+  ],
+  "curtain-panel-calculator": [
+    "picture-spacing-calculator",
+    "hallway-runner-rug-size-calculator"
+  ],
+  "picture-spacing-calculator": [
+    "pendant-light-spacing-over-kitchen-island",
+    "countertop-square-footage-calculator"
+  ],
+  "bar-stool-spacing-calculator": [
+    "pendant-light-spacing-over-kitchen-island",
+    "countertop-square-footage-calculator"
+  ],
+  "pendant-light-spacing-over-kitchen-island": [
+    "bar-stool-spacing-calculator",
+    "countertop-square-footage-calculator"
+  ],
+  "countertop-square-footage-calculator": [
+    "tile-layout-and-waste-calculator",
+    "bar-stool-spacing-calculator"
+  ],
+  "ceiling-paint-calculator": [
+    "wallpaper-calculator",
+    "tile-layout-and-waste-calculator"
+  ],
+  "wallpaper-calculator": [
+    "ceiling-paint-calculator",
+    "tile-layout-and-waste-calculator"
+  ],
+  "tile-layout-and-waste-calculator": [
+    "vinyl-plank-flooring-calculator",
+    "ceiling-paint-calculator"
+  ],
+  "vinyl-plank-flooring-calculator": [
+    "tile-layout-and-waste-calculator",
+    "will-a-queen-bed-fit-calculator"
+  ],
+  "will-a-queen-bed-fit-calculator": [
+    "hallway-runner-rug-size-calculator",
+    "bookshelf-spacing-calculator"
+  ],
+  "bookshelf-spacing-calculator": [
+    "will-a-queen-bed-fit-calculator",
+    "picture-spacing-calculator"
+  ]
+}
