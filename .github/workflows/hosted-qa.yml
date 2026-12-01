@@ -1,0 +1,20 @@
+name: Audit live Cloudflare Pages
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/hosted-qa.yml','scripts/hosted-qa.cjs']
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Chromium against the public Pages origin
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" playwright-core@1 --no-audit --no-fund
+          NODE_PATH="$RUNNER_TEMP/atlas-browser/node_modules" node scripts/hosted-qa.cjs
