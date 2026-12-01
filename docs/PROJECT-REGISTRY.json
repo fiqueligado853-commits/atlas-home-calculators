@@ -1,0 +1,16 @@
+{
+  "id": "ATLAS-01",
+  "name": "Atlas Home Calculators",
+  "repository": "https://github.com/fiqueligado853-commits/atlas-home-calculators",
+  "branch": "main",
+  "market": "US",
+  "language": "en-US",
+  "phase": "GitHub prototype",
+  "commercialValidation": "pending",
+  "cloudflareConnected": false,
+  "affiliateEnabled": false,
+  "inventory": "data/inventory.json",
+  "active": "data/tools.json",
+  "build": "npm run build",
+  "output": "out"
+}
